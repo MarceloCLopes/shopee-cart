@@ -1,10 +1,16 @@
 import {createItem} from "./services/item.js";
+import {addItem, calculateTotal} from "./services/cart.js";
 
-const cart = [];
+const myCart = [];
+const myWhishList = [];
 
-console.log("Bem-vindo à sua loja da Shopee!");
+console.log("Welcome to the your Shopee Cart!");
 
 const item1 = await createItem("mouse", 20.99, 1);
 const item2 = await createItem("teclado", 39.99, 3);
 
-console.log(item2.subtotal());
+await addItem(myCart, item1);
+await addItem(myWhishList, item2);
+
+console.log("Shopee Cart TOTAL IS: ")
+await calculateTotal(myCart);

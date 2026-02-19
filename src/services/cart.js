@@ -1,22 +1,23 @@
 // Quais ações meu carrinho pode fazer
 
-// Adicionar item do carrinho
-async function addItem(userCart, item){
+//✅ Adicionar item do carrinho
+export async function addItem(userCart, item){
     userCart.push(item);
 }
 
+// calcular o total
+export async function calculateTotal(userCart){
+    const result = userCart.reduce((total, item) => total + item.subtotal(), 0);
+    console.log(result);
+}
+
 // Deletar item do carrinho
-async function deleteItem(userCart, name){
+export async function deleteItem(userCart, name){
 
 }
 
 // Remover um item - diminui um item
-async function removeItem(userCart, index){
-
-}
-
-// calcular o total
-async function calculateTotal(userCart){
+export async function removeItem(userCart, index){
 
 }
 
