@@ -12,7 +12,7 @@ export async function calculateTotal(userCart){
     console.log(`🛒 Total: ${result.toFixed(2)}`);
 }
 
-// ✅ Deletar item do carrinho
+//✅ Deletar item do carrinho
 // Remover um item pelo nome não é o ideal, pois se tiver dois produtos com o mesmo nome,
 // ambos serão deletados. O ideal seria usar um ID único para cada item.
 // Foi usado desta forma apenas para fins de simplicidade e para
@@ -25,9 +25,28 @@ export async function deleteItem(userCart, name){
      }
 }
 
-// Remover um item - diminui um item
-export async function removeItem(userCart, index){
+//✅ Remover um item - diminui um item
+export async function removeItem(userCart, item){
+    //1. encontrar o índice do item
+    const indexFound = userCart.findIndex((p) => p.name === item.name);
 
+    //2. caso não encontre o item
+    if(indexFound === -1){
+        console.log("Item not found in the cart.");
+        return;
+    }
+
+    //3. item > 1 subtrair um item
+    if (userCart[indexFound].quantity > 1){
+        userCart[indexFound].quantity -= 1;
+        return;
+    }
+
+    //4. item = 1 deletar o item do carrinho
+    if (userCart[indexFound].quantity === 1){
+        userCart.splice(indexFound, 1);
+        return;
+    }
 }
 
 //✅ Exibir o carrinho - mostrar todos os itens do carrinho
