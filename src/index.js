@@ -1,5 +1,5 @@
 import {createItem} from "./services/item.js";
-import {addItem, calculateTotal, deleteItem} from "./services/cart.js";
+import {addItem, calculateTotal, deleteItem, displayCart} from "./services/cart.js";
 
 const myCart = [];
 const myWhishList = [];
@@ -11,9 +11,9 @@ const item2 = await createItem("teclado", 39.99, 3);
 
 await addItem(myCart, item1);
 await addItem(myCart, item2);
+await displayCart(myCart);
 
-await deleteItem(myCart, item2.name);
-await deleteItem(myCart, item1.name);
+//await deleteItem(myCart, item2.name);
+//await deleteItem(myCart, item1.name);
 
-console.log("Shopee Cart TOTAL IS: ")
 await calculateTotal(myCart);
